@@ -1,0 +1,12 @@
+# Test profile: separate port so a local dev instance can keep running,
+# release creation allowed so API tests can exercise POST /api/releases.
+server:
+  port: 8081
+
+app:
+  environment: test
+  release-creation-enabled: true
+
+logging:
+  level:
+    com.nithin.releasepipeline: INFO

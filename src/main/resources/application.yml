@@ -1,0 +1,26 @@
+# ReleasePipeline base configuration.
+# Environment-specific values live in application-dev.yml,
+# application-test.yml and application-prod.yml and are selected with
+# SPRING_PROFILES_ACTIVE (or --spring.profiles.active=...).
+# Only non-secret settings belong in these files. Secrets, if this app ever
+# needs them, must come from environment variables / a secret manager and
+# must never be committed or exposed by /api/config.
+spring:
+  application:
+    name: release-pipeline
+
+server:
+  port: 8080
+
+app:
+  name: ReleasePipeline
+  # Overridden at deploy time, e.g. APP_VERSION=1.2.3 (see release workflow).
+  version: ${APP_VERSION:0.1.0}
+  environment: local
+  release-creation-enabled: true
+  max-release-notes-length: 500
+
+logging:
+  level:
+    root: INFO
+    com.nithin.releasepipeline: INFO

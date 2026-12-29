@@ -1,0 +1,11 @@
+# Production profile: quieter logging. Release records are still accepted
+# here because recording releases is this service's job; in a real system
+# this endpoint would additionally require authentication/authorisation.
+app:
+  environment: prod
+  release-creation-enabled: true
+
+logging:
+  level:
+    root: WARN
+    com.nithin.releasepipeline: INFO
